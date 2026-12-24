@@ -1,0 +1,25 @@
+{
+  "name": "Lab Arduino Ảo – Virtual Arduino Lab",
+  "short_name": "Arduino Lab MR",
+  "description": "Phòng thí nghiệm Arduino ảo Mixed Reality (WebXR immersive-ar) cho Meta Quest 3.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
