@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>LAB ARDUINO ẢO – Virtual Arduino Lab</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="lab-canvas" aria-label="Không gian 3D Lab Arduino Ảo"></canvas>
+
+  <div id="overlay-root">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" id="status-dot"></span>
+        <div>
+          <h1>LAB ARDUINO ẢO</h1>
+          <p class="subtitle">Mixed Reality Virtual Arduino Laboratory · Meta Quest 3</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="mode-badge" id="mode-badge">Chế độ Máy tính</span>
+        <button type="button" id="btn-toggle-panel" class="btn btn-secondary">Ẩn bảng</button>
+        <button type="button" id="btn-exit-mr" class="btn btn-danger hidden">Thoát MR</button>
+      </div>
+    </header>
+
+    <main class="hud-columns">
+      <aside class="control-panel" id="diagnostic-panel">
+        <section class="panel-section">
+          <h2>Bài học &amp; Điều khiển</h2>
+          <select id="lesson-select" class="lesson-select" aria-label="Chọn bài học">
+            <option value="lesson3">Bài 3: Điều khiển LED bằng nút nhấn</option>
+            <option value="lesson7">Bài 7: Cảm biến siêu âm HC-SR04</option>
+            <option value="lesson9">Bài 9: Đàn Piano Mini 8 phím</option>
+          </select>
+
+          <div class="btn-row">
+            <button type="button" id="btn-run" class="btn btn-success">Chạy mô phỏng</button>
+            <button type="button" id="btn-stop" class="btn btn-danger">Dừng</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-guide" class="btn btn-secondary active-state">Hướng dẫn: BẬT</button>
+            <button type="button" id="btn-restart" class="btn btn-secondary">Khởi động lại</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-prev-step" class="btn btn-secondary">Bước trước</button>
+            <button type="button" id="btn-next-step" class="btn btn-secondary">Bước sau</button>
+          </div>
+        </section>
+
+        <section class="panel-section guide-box">
+          <h3 id="step-title">Hướng dẫn</h3>
+          <p id="step-detail"></p>
+        </section>
+
+        <section class="panel-section error-box hidden" id="error-box" role="alert">
+          <h3>Phát hiện lỗi mạch</h3>
+          <p id="error-msg"></p>
+          <p id="error-hint" class="error-hint"></p>
+        </section>
+
+        <section class="panel-section">
+          <h2>Thiết bị &amp; Không gian MR</h2>
+          <ul class="status-list">
+            <li><span>WebXR API</span><strong id="cap-webxr">Đang kiểm tra...</strong></li>
+            <li><span>immersive-ar</span><strong id="cap-ar">Đang kiểm tra...</strong></li>
+            <li><span>Đầu vào</span><strong id="cap-input">Chuột &amp; Bàn phím</strong></li>
+            <li><span>Neo bàn</span><strong id="cap-anchor">Cố định (Máy tính)</strong></li>
+            <li><span>Tọa độ bàn</span><strong id="table-pose">X: 0.00 · Y: 0.00 · Z: -0.50</strong></li>
+          </ul>
+          <div class="action-group">
+            <button type="button" id="btn-enter-mr" class="btn btn-primary">VÀO PHÒNG THỰC HÀNH</button>
+            <div class="btn-row">
+              <button type="button" id="btn-move-table" class="btn btn-secondary">Đặt lại vị trí bàn (M)</button>
+              <button type="button" id="btn-reset-table" class="btn btn-secondary">Về vị trí mặc định (R)</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <aside class="control-panel right-panel" id="code-serial-panel">
+        <section class="panel-section">
+          <h2>Mã Arduino (Chỉ đọc)</h2>
+          <pre id="arduino-code" class="code-box" tabindex="0"></pre>
+        </section>
+
+        <section class="panel-section">
+          <div class="serial-header">
+            <h2>Serial Monitor</h2>
+            <span id="serial-badge" class="serial-badge">ĐÃ DỪNG</span>
+          </div>
+          <pre id="serial-log" class="serial-box">Chưa có dữ liệu Serial Monitor.</pre>
+        </section>
+
+        <section class="panel-section help-box">
+          <h3>Thao tác nhanh</h3>
+          <p><strong>Máy tính:</strong> Kéo chuột trái trên linh kiện/đầu dây để lắp; bấm <strong>A</strong> hoặc <strong>Space</strong> khi đang cầm để xoay 90°; chuột phải (hoặc bấm khi đang chạy) để nhấn nút ảo.</p>
+          <p><strong>Meta Quest 3:</strong> Controller: <strong>Grip</strong> nhặt/kéo, <strong>A</strong> xoay 90°, <strong>Trigger</strong> bấm nút. Hand Tracking: chụm ngón cái–trỏ để nhặt/bấm, xoay cổ tay để xoay 90°.</p>
+        </section>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
